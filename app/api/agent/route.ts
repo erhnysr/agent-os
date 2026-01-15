@@ -3,6 +3,27 @@ import { z } from "zod"
 
 export const maxDuration = 30
 
+// ===========================================
+// Input Validation Schema
+// ===========================================
+
+const messageSchema = z.looseObject({
+  id: z.string().optional(),
+  role: z.enum(["user", "assistant", "system", "tool"]),
+  content: z.union([z.string(), z.array(z.any())]),
+  parts: z.array(z.any()).optional(),
+})
+
+const requestSchema = z.object({
+  messages: z.array(messageSchema).max(100, "Too many messages"),
+  app: z.string().max(50, "App name too long"),
+  action: z.string().max(100, "Action too long").optional(),
+})
+
+// ===========================================
+// Agent Tools
+// ===========================================
+
 const agentTools = {
   analyzeCommand: tool({
     description: "Analyze a terminal command and provide intelligent assistance",
@@ -69,31 +90,63 @@ const agentTools = {
   }),
 }
 
+// ===========================================
+// API Route Handler
+// ===========================================
+
 export async function POST(req: Request) {
-  const {
-    messages,
-    app,
-    action,
-  }: {
-    messages: UIMessage[]
-    app: string
-    action: string
-  } = await req.json()
+  try {
+    // Parse and validate request body
+    const body = await req.json().catch(() => null)
+    
+    if (!body) {
+      return new Response(
+        JSON.stringify({ error: "Invalid JSON in request body" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      )
+    }
 
-  const systemPrompt = getSystemPromptForApp(app, action)
+    const parseResult = requestSchema.safeParse(body)
+    
+    if (!parseResult.success) {
+      return new Response(
+        JSON.stringify({ 
+          error: "Invalid request format",
+          details: parseResult.error.issues.map(i => i.message)
+        }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      )
+    }
 
-  const result = streamText({
-    model: "anthropic/claude-sonnet-4-20250514",
-    system: systemPrompt,
-    messages: convertToModelMessages(messages),
-    tools: agentTools,
-    maxOutputTokens: 1000,
-  })
+    const { messages, app, action } = parseResult.data
+    const systemPrompt = getSystemPromptForApp(app, action)
+    const modelMessages = await convertToModelMessages(messages as UIMessage[])
 
-  return result.toUIMessageStreamResponse()
+    const result = streamText({
+      model: "anthropic/claude-sonnet-4-20250514",
+      system: systemPrompt,
+      messages: modelMessages,
+      tools: agentTools,
+      maxOutputTokens: 1000,
+    })
+
+    return result.toUIMessageStreamResponse()
+  } catch (error) {
+    // Log error securely (don't expose details to client)
+    console.error("[API /agent] Error:", error instanceof Error ? error.message : "Unknown error")
+    
+    return new Response(
+      JSON.stringify({ error: "An error occurred processing your request" }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    )
+  }
 }
 
-function getSystemPromptForApp(app: string, action: string): string {
+// ===========================================
+// System Prompts
+// ===========================================
+
+function getSystemPromptForApp(app: string, action?: string): string {
   const prompts: Record<string, string> = {
     terminal: `You are an intelligent terminal assistant in Agent OS. You help users understand and execute commands.
     

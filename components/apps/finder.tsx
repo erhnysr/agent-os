@@ -7,6 +7,15 @@ interface FinderProps {
   initialFolder?: string
 }
 
+interface FinderFile {
+  name: string
+  type: "file" | "folder"
+  size?: string
+  items?: number
+  modified: string
+  icon: string
+}
+
 const sidebarItems = [
   { icon: Home, label: "Home", color: "text-blue-500" },
   { icon: Download, label: "Downloads", color: "text-green-500" },
@@ -16,7 +25,7 @@ const sidebarItems = [
   { icon: Video, label: "Movies", color: "text-orange-500" },
 ]
 
-const documentsFiles = [
+const documentsFiles: FinderFile[] = [
   { name: "Project Proposal.pdf", type: "file", size: "2.4 MB", modified: "Today, 2:30 PM", icon: "📄" },
   { name: "Vacation Photos", type: "folder", items: 156, modified: "Yesterday", icon: "📁" },
   { name: "Budget 2024.xlsx", type: "file", size: "856 KB", modified: "Jan 15, 2024", icon: "📊" },
@@ -27,7 +36,7 @@ const documentsFiles = [
   { name: "Code Projects", type: "folder", items: 12, modified: "Dec 28, 2023", icon: "📁" },
 ]
 
-const downloadsFiles = [
+const downloadsFiles: FinderFile[] = [
   { name: "macOS-installer.dmg", type: "file", size: "12.4 GB", modified: "Today, 3:45 PM", icon: "💿" },
   { name: "VS-Code-Setup.zip", type: "file", size: "156 MB", modified: "Today, 2:15 PM", icon: "📦" },
   { name: "wallpaper-collection.zip", type: "file", size: "45 MB", modified: "Yesterday", icon: "📦" },

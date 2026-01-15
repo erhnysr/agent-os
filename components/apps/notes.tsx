@@ -145,11 +145,11 @@ Respond with a JSON object (no markdown):
               : n,
           ),
         )
-      } catch (parseError) {
-        console.error("Failed to parse AI response:", parseError)
+      } catch {
+        // Silently handle parse errors - AI response format may vary
       }
-    } catch (error) {
-      console.error("AI categorization failed:", error)
+    } catch {
+      // Silently handle categorization errors
     } finally {
       setIsAnalyzing(false)
       setAnalyzingNoteId(null)

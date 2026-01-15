@@ -32,7 +32,8 @@ export function DesktopIcon({ icon, label, onDoubleClick }: DesktopIconProps) {
     }
   }, [clicks, onDoubleClick])
 
-  const IconComponent = typeof icon === "string" ? null : icon
+  const isStringIcon = typeof icon === "string"
+  const IconComponent = isStringIcon ? null : icon
 
   return (
     <button
@@ -46,7 +47,7 @@ export function DesktopIcon({ icon, label, onDoubleClick }: DesktopIconProps) {
           <IconComponent />
         </div>
       ) : (
-        <div className="text-5xl">{icon}</div>
+        <div className="text-5xl">{icon as string}</div>
       )}
       <span className="text-xs font-medium text-white drop-shadow-lg text-center">{label}</span>
     </button>

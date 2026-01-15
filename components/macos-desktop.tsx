@@ -235,12 +235,12 @@ export function MacOSDesktop() {
       x: e.clientX,
       y: e.clientY,
       items: [
-        { label: "New Folder", action: () => console.log("New folder") },
-        { label: "Get Info", action: () => console.log("Get info") },
+        { label: "New Folder", action: () => {} },
+        { label: "Get Info", action: () => {} },
         { divider: true, label: "", action: () => {} },
         { label: "Change Desktop Background...", action: () => openApp("settings", "Settings") },
         { divider: true, label: "", action: () => {} },
-        { label: "Show View Options", action: () => console.log("View options") },
+        { label: "Show View Options", action: () => {} },
       ],
     })
   }

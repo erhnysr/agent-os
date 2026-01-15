@@ -13,8 +13,15 @@ interface MenuBarProps {
   onControlCenterClick?: () => void
 }
 
+interface MenuItem {
+  label?: string
+  shortcut?: string
+  divider?: boolean
+  action?: () => void
+}
+
 interface MenuDropdownProps {
-  items: Array<{ label: string; shortcut?: string; divider?: boolean; action?: () => void }>
+  items: MenuItem[]
   onClose: () => void
 }
 
@@ -62,67 +69,70 @@ export function MenuBar({
     })
   }
 
+  // Placeholder action for unimplemented menu items
+  const noop = () => {}
+
   const appleMenuItems = [
     { label: "About This Mac", action: onAboutThisMac },
     { divider: true },
-    { label: "System Settings...", shortcut: "⌘,", action: () => console.log("Opening System Settings") },
-    { label: "App Store...", action: () => console.log("Opening App Store") },
+    { label: "System Settings...", shortcut: "⌘,", action: noop },
+    { label: "App Store...", action: noop },
     { divider: true },
-    { label: "Recent Items", action: () => console.log("Recent Items") },
+    { label: "Recent Items", action: noop },
     { divider: true },
-    { label: "Sleep", action: () => console.log("Sleep") },
-    { label: "Restart...", action: () => console.log("Restart") },
-    { label: "Shut Down...", action: () => console.log("Shut Down") },
+    { label: "Sleep", action: noop },
+    { label: "Restart...", action: noop },
+    { label: "Shut Down...", action: noop },
   ]
 
   const fileMenuItems = [
-    { label: "New Finder Window", shortcut: "⌘N", action: () => console.log("New Finder Window") },
-    { label: "New Folder", shortcut: "⇧⌘N", action: () => console.log("New Folder") },
-    { label: "New Smart Folder", shortcut: "⌥⌘N", action: () => console.log("New Smart Folder") },
+    { label: "New Finder Window", shortcut: "⌘N", action: noop },
+    { label: "New Folder", shortcut: "⇧⌘N", action: noop },
+    { label: "New Smart Folder", shortcut: "⌥⌘N", action: noop },
     { divider: true },
-    { label: "Open", shortcut: "⌘O", action: () => console.log("Open") },
-    { label: "Close Window", shortcut: "⌘W", action: () => console.log("Close Window") },
+    { label: "Open", shortcut: "⌘O", action: noop },
+    { label: "Close Window", shortcut: "⌘W", action: noop },
   ]
 
   const editMenuItems = [
-    { label: "Undo", shortcut: "⌘Z", action: () => console.log("Undo") },
-    { label: "Redo", shortcut: "⇧⌘Z", action: () => console.log("Redo") },
+    { label: "Undo", shortcut: "⌘Z", action: noop },
+    { label: "Redo", shortcut: "⇧⌘Z", action: noop },
     { divider: true },
-    { label: "Cut", shortcut: "⌘X", action: () => console.log("Cut") },
-    { label: "Copy", shortcut: "⌘C", action: () => console.log("Copy") },
-    { label: "Paste", shortcut: "⌘V", action: () => console.log("Paste") },
-    { label: "Select All", shortcut: "⌘A", action: () => console.log("Select All") },
+    { label: "Cut", shortcut: "⌘X", action: noop },
+    { label: "Copy", shortcut: "⌘C", action: noop },
+    { label: "Paste", shortcut: "⌘V", action: noop },
+    { label: "Select All", shortcut: "⌘A", action: noop },
   ]
 
   const viewMenuItems = [
-    { label: "as Icons", shortcut: "⌘1", action: () => console.log("View as Icons") },
-    { label: "as List", shortcut: "⌘2", action: () => console.log("View as List") },
-    { label: "as Columns", shortcut: "⌘3", action: () => console.log("View as Columns") },
-    { label: "as Gallery", shortcut: "⌘4", action: () => console.log("View as Gallery") },
+    { label: "as Icons", shortcut: "⌘1", action: noop },
+    { label: "as List", shortcut: "⌘2", action: noop },
+    { label: "as Columns", shortcut: "⌘3", action: noop },
+    { label: "as Gallery", shortcut: "⌘4", action: noop },
     { divider: true },
-    { label: "Show Toolbar", action: () => console.log("Show Toolbar") },
-    { label: "Show Sidebar", shortcut: "⌥⌘S", action: () => console.log("Show Sidebar") },
-    { label: "Show Status Bar", action: () => console.log("Show Status Bar") },
+    { label: "Show Toolbar", action: noop },
+    { label: "Show Sidebar", shortcut: "⌥⌘S", action: noop },
+    { label: "Show Status Bar", action: noop },
   ]
 
   const goMenuItems = [
-    { label: "Back", shortcut: "⌘[", action: () => console.log("Go Back") },
-    { label: "Forward", shortcut: "⌘]", action: () => console.log("Go Forward") },
-    { label: "Enclosing Folder", shortcut: "⌘↑", action: () => console.log("Enclosing Folder") },
+    { label: "Back", shortcut: "⌘[", action: noop },
+    { label: "Forward", shortcut: "⌘]", action: noop },
+    { label: "Enclosing Folder", shortcut: "⌘↑", action: noop },
     { divider: true },
-    { label: "Documents", shortcut: "⇧⌘O", action: () => console.log("Go to Documents") },
-    { label: "Desktop", shortcut: "⇧⌘D", action: () => console.log("Go to Desktop") },
-    { label: "Downloads", shortcut: "⌥⌘L", action: () => console.log("Go to Downloads") },
-    { label: "Home", shortcut: "⇧⌘H", action: () => console.log("Go to Home") },
-    { label: "Applications", shortcut: "⇧⌘A", action: () => console.log("Go to Applications") },
+    { label: "Documents", shortcut: "⇧⌘O", action: noop },
+    { label: "Desktop", shortcut: "⇧⌘D", action: noop },
+    { label: "Downloads", shortcut: "⌥⌘L", action: noop },
+    { label: "Home", shortcut: "⇧⌘H", action: noop },
+    { label: "Applications", shortcut: "⇧⌘A", action: noop },
   ]
 
   const helpMenuItems = [
-    { label: "Search", action: () => console.log("Help Search") },
+    { label: "Search", action: noop },
     { divider: true },
-    { label: `${activeApp} Help`, action: () => console.log(`${activeApp} Help`) },
-    { label: "Tips for Mac", action: () => console.log("Tips for Mac") },
-    { label: "macOS Support", action: () => console.log("macOS Support") },
+    { label: `${activeApp} Help`, action: noop },
+    { label: "Tips for Mac", action: noop },
+    { label: "macOS Support", action: noop },
   ]
 
   const menus = [

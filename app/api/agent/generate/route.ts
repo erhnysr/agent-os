@@ -1,21 +1,75 @@
 import { generateText } from "ai"
+import { z } from "zod"
 
 export const maxDuration = 30
 
+// ===========================================
+// Input Validation Schema
+// ===========================================
+
+const requestSchema = z.object({
+  prompt: z.string()
+    .min(1, "Prompt cannot be empty")
+    .max(10000, "Prompt too long (max 10000 characters)"),
+  app: z.string()
+    .max(50, "App name too long")
+    .optional()
+    .default("terminal"),
+})
+
+// ===========================================
+// API Route Handler
+// ===========================================
+
 export async function POST(req: Request) {
-  const { prompt, app } = await req.json()
+  try {
+    // Parse and validate request body
+    const body = await req.json().catch(() => null)
+    
+    if (!body) {
+      return Response.json(
+        { error: "Invalid JSON in request body" },
+        { status: 400 }
+      )
+    }
 
-  const systemPrompt = getSystemPrompt(app)
+    const parseResult = requestSchema.safeParse(body)
+    
+    if (!parseResult.success) {
+      return Response.json(
+        { 
+          error: "Invalid request format",
+          details: parseResult.error.issues.map(i => i.message)
+        },
+        { status: 400 }
+      )
+    }
 
-  const { text } = await generateText({
-    model: "anthropic/claude-sonnet-4-20250514",
-    system: systemPrompt,
-    prompt,
-    maxOutputTokens: 500,
-  })
+    const { prompt, app } = parseResult.data
+    const systemPrompt = getSystemPrompt(app)
 
-  return Response.json({ text })
+    const { text } = await generateText({
+      model: "anthropic/claude-sonnet-4-20250514",
+      system: systemPrompt,
+      prompt,
+      maxOutputTokens: 500,
+    })
+
+    return Response.json({ text })
+  } catch (error) {
+    // Log error securely (don't expose details to client)
+    console.error("[API /agent/generate] Error:", error instanceof Error ? error.message : "Unknown error")
+    
+    return Response.json(
+      { error: "An error occurred processing your request" },
+      { status: 500 }
+    )
+  }
 }
+
+// ===========================================
+// System Prompts
+// ===========================================
 
 function getSystemPrompt(app: string): string {
   const prompts: Record<string, string> = {
@@ -47,7 +101,7 @@ Keep responses under 3 sentences.`,
   "action": "the action to take",
   "risk": "low/medium/high",
   "reasoning": "why this action is appropriate",
-  "requiresApproval": true/false
+  "requiresApproval": true or false
 }`,
   }
 
