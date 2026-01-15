@@ -1,0 +1,502 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Core semantic tokens */
+  --background: oklch(0.98 0.005 264);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.55 0.18 252);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.005 264);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.94 0.005 264);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.95 0.01 264);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0 0 0 / 8%);
+  --input: oklch(0 0 0 / 5%);
+  --ring: oklch(0.55 0.18 252);
+  --radius: 0.75rem;
+
+  /* Apple-inspired glassmorphic tokens - Light Mode */
+  --glass-bg: oklch(1 0 0 / 72%);
+  --glass-bg-elevated: oklch(1 0 0 / 85%);
+  --glass-bg-subtle: oklch(1 0 0 / 50%);
+  --glass-border: oklch(1 0 0 / 60%);
+  --glass-border-subtle: oklch(0 0 0 / 8%);
+  --glass-shadow: 0 8px 32px oklch(0 0 0 / 12%), 0 0 0 0.5px oklch(0 0 0 / 5%);
+  --glass-shadow-elevated: 0 24px 80px oklch(0 0 0 / 20%), 0 0 0 0.5px oklch(0 0 0 / 8%);
+  --glass-blur: 40px;
+  --glass-saturate: 180%;
+
+  /* Interactive glass states */
+  --glass-hover: oklch(0 0 0 / 4%);
+  --glass-active: oklch(0 0 0 / 8%);
+  --glass-selected: oklch(0.55 0.18 252 / 12%);
+
+  /* macOS specific glassmorphic tokens */
+  --macos-menu-bg: var(--glass-bg);
+  --macos-window-bg: var(--glass-bg-elevated);
+  --macos-dock-bg: var(--glass-bg-subtle);
+  --macos-titlebar-bg: var(--glass-bg);
+  --macos-sidebar-bg: oklch(0.97 0.005 264 / 90%);
+
+  /* Semantic status colors */
+  --success: oklch(0.55 0.16 155);
+  --success-foreground: oklch(0.99 0 0);
+  --success-muted: oklch(0.55 0.16 155 / 12%);
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.2 0 0);
+  --warning-muted: oklch(0.75 0.15 75 / 12%);
+  --info: oklch(0.55 0.18 252);
+  --info-foreground: oklch(0.99 0 0);
+  --info-muted: oklch(0.55 0.18 252 / 12%);
+
+  /* Agent OS semantic tokens */
+  --agent-primary: oklch(0.6 0.25 302);
+  --agent-primary-foreground: oklch(0.99 0 0);
+  --agent-surface: oklch(0.6 0.25 302 / 10%);
+  --agent-surface-foreground: oklch(0.4 0.15 302);
+
+  /* Terminal tokens - Light mode */
+  --terminal-bg: oklch(0.14 0.005 264);
+  --terminal-foreground: oklch(0.75 0.2 145);
+  --terminal-input: oklch(0.95 0 0);
+  --terminal-prompt: oklch(0.65 0.2 250);
+  --terminal-header: oklch(0.7 0.18 200);
+  --terminal-subheader: oklch(0.6 0.12 180);
+  --terminal-step: oklch(0.7 0.15 60);
+  --terminal-code: oklch(0.7 0.18 145);
+  --terminal-result: oklch(0.72 0.18 145);
+  --terminal-error: oklch(0.65 0.22 25);
+  --terminal-agent-thought: oklch(0.7 0.22 302);
+  --terminal-agent-decision: oklch(0.72 0.16 280);
+  --terminal-divider: oklch(0.35 0 0);
+  --terminal-muted: oklch(0.5 0 0);
+  --terminal-highlight-bg: oklch(0.2 0.02 145);
+
+  /* Notes app tokens - Light mode (warm paper aesthetic) */
+  --notes-bg: oklch(0.98 0.025 85);
+  --notes-surface: oklch(0.97 0.02 85);
+  --notes-foreground: oklch(0.3 0.03 55);
+  --notes-muted: oklch(0.55 0.04 55);
+
+  /* Chart colors */
+  --chart-1: oklch(0.55 0.18 252);
+  --chart-2: oklch(0.55 0.16 155);
+  --chart-3: oklch(0.75 0.15 75);
+  --chart-4: oklch(0.6 0.25 302);
+  --chart-5: oklch(0.65 0.22 25);
+
+  /* Sidebar */
+  --sidebar: var(--macos-sidebar-bg);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--glass-hover);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: var(--glass-border-subtle);
+  --sidebar-ring: var(--ring);
+
+  /* Shadow tokens */
+  --shadow-color: oklch(0 0 0);
+  --shadow-opacity: 0.08;
+}
+
+.dark {
+  /* Core semantic tokens - Dark mode */
+  --background: oklch(0.1 0.01 264);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.16 0.01 264);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.18 0.01 264);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.65 0.2 252);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.01 264);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.25 0.01 264);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.28 0.015 264);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 8%);
+  --ring: oklch(0.65 0.2 252);
+
+  /* Apple-inspired glassmorphic tokens - Dark Mode */
+  --glass-bg: oklch(0.18 0.01 264 / 75%);
+  --glass-bg-elevated: oklch(0.22 0.01 264 / 85%);
+  --glass-bg-subtle: oklch(0.15 0.01 264 / 60%);
+  --glass-border: oklch(1 0 0 / 12%);
+  --glass-border-subtle: oklch(1 0 0 / 8%);
+  --glass-shadow: 0 8px 32px oklch(0 0 0 / 40%), 0 0 0 0.5px oklch(1 0 0 / 5%);
+  --glass-shadow-elevated: 0 24px 80px oklch(0 0 0 / 60%), 0 0 0 0.5px oklch(1 0 0 / 8%);
+
+  /* Interactive glass states - Dark mode */
+  --glass-hover: oklch(1 0 0 / 6%);
+  --glass-active: oklch(1 0 0 / 10%);
+  --glass-selected: oklch(0.65 0.2 252 / 20%);
+
+  /* macOS specific - Dark mode */
+  --macos-menu-bg: var(--glass-bg);
+  --macos-window-bg: var(--glass-bg-elevated);
+  --macos-dock-bg: var(--glass-bg-subtle);
+  --macos-titlebar-bg: var(--glass-bg);
+  --macos-sidebar-bg: oklch(0.14 0.01 264 / 90%);
+
+  /* Semantic status colors - Dark mode (slightly brighter) */
+  --success: oklch(0.65 0.18 155);
+  --success-foreground: oklch(0.99 0 0);
+  --success-muted: oklch(0.65 0.18 155 / 15%);
+  --warning: oklch(0.8 0.16 75);
+  --warning-foreground: oklch(0.15 0 0);
+  --warning-muted: oklch(0.8 0.16 75 / 15%);
+  --info: oklch(0.65 0.2 252);
+  --info-foreground: oklch(0.99 0 0);
+  --info-muted: oklch(0.65 0.2 252 / 15%);
+
+  /* Agent OS - Dark mode */
+  --agent-primary: oklch(0.72 0.25 302);
+  --agent-primary-foreground: oklch(0.99 0 0);
+  --agent-surface: oklch(0.72 0.25 302 / 15%);
+  --agent-surface-foreground: oklch(0.8 0.15 302);
+
+  /* Terminal tokens - Dark mode (enhanced visibility) */
+  --terminal-bg: oklch(0.08 0.005 264);
+  --terminal-foreground: oklch(0.8 0.22 145);
+  --terminal-input: oklch(0.92 0 0);
+  --terminal-prompt: oklch(0.7 0.22 250);
+  --terminal-header: oklch(0.78 0.2 200);
+  --terminal-subheader: oklch(0.68 0.14 180);
+  --terminal-step: oklch(0.78 0.16 60);
+  --terminal-code: oklch(0.78 0.2 145);
+  --terminal-result: oklch(0.8 0.2 145);
+  --terminal-error: oklch(0.72 0.24 25);
+  --terminal-agent-thought: oklch(0.78 0.24 302);
+  --terminal-agent-decision: oklch(0.8 0.18 280);
+  --terminal-divider: oklch(0.32 0 0);
+  --terminal-muted: oklch(0.55 0 0);
+  --terminal-highlight-bg: oklch(0.16 0.03 145);
+
+  /* Notes app - Dark mode */
+  --notes-bg: oklch(0.16 0.01 264);
+  --notes-surface: oklch(0.2 0.01 264);
+  --notes-foreground: oklch(0.9 0 0);
+  --notes-muted: oklch(0.6 0 0);
+
+  /* Sidebar - Dark mode */
+  --sidebar: var(--macos-sidebar-bg);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--glass-hover);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: var(--glass-border-subtle);
+
+  /* Shadow - Dark mode */
+  --shadow-opacity: 0.25;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", "SF Mono", monospace;
+  --font-serif: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif;
+
+  /* Core colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Register glassmorphic tokens */
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-bg-elevated: var(--glass-bg-elevated);
+  --color-glass-bg-subtle: var(--glass-bg-subtle);
+  --color-glass-border: var(--glass-border);
+  --color-glass-border-subtle: var(--glass-border-subtle);
+  --color-glass-hover: var(--glass-hover);
+  --color-glass-active: var(--glass-active);
+  --color-glass-selected: var(--glass-selected);
+
+  /* Status colors */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-muted: var(--warning-muted);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-muted: var(--info-muted);
+
+  /* Agent tokens */
+  --color-agent-primary: var(--agent-primary);
+  --color-agent-primary-foreground: var(--agent-primary-foreground);
+  --color-agent-surface: var(--agent-surface);
+  --color-agent-surface-foreground: var(--agent-surface-foreground);
+
+  /* Terminal tokens */
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --color-terminal-input: var(--terminal-input);
+  --color-terminal-prompt: var(--terminal-prompt);
+  --color-terminal-header: var(--terminal-header);
+  --color-terminal-subheader: var(--terminal-subheader);
+  --color-terminal-step: var(--terminal-step);
+  --color-terminal-code: var(--terminal-code);
+  --color-terminal-result: var(--terminal-result);
+  --color-terminal-error: var(--terminal-error);
+  --color-terminal-agent-thought: var(--terminal-agent-thought);
+  --color-terminal-agent-decision: var(--terminal-agent-decision);
+  --color-terminal-divider: var(--terminal-divider);
+  --color-terminal-muted: var(--terminal-muted);
+  --color-terminal-highlight-bg: var(--terminal-highlight-bg);
+
+  /* Notes tokens */
+  --color-notes-bg: var(--notes-bg);
+  --color-notes-surface: var(--notes-surface);
+  --color-notes-foreground: var(--notes-foreground);
+  --color-notes-muted: var(--notes-muted);
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Apple-style glassmorphism utility classes */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow-elevated);
+}
+
+.glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.6)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.6)) saturate(var(--glass-saturate));
+}
+
+.glass-border {
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 0.5px 0 var(--glass-border);
+}
+
+.glass-shadow {
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-shadow-elevated {
+  box-shadow: var(--glass-shadow-elevated);
+}
+
+/* Legacy macOS blur class - now uses glass tokens */
+.macos-blur {
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.macos-window-shadow {
+  box-shadow: var(--glass-shadow-elevated);
+}
+
+.macos-dock-shadow {
+  box-shadow: 0 0 0 0.5px var(--glass-border), var(--glass-shadow);
+}
+
+/* Apple-style animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-blur-in {
+  animation: blur-in 0.3s ease-out;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  :root {
+    --glass-blur: 24px;
+  }
+
+  .macos-window-shadow {
+    box-shadow: var(--glass-shadow);
+  }
+
+  .window-mobile {
+    position: fixed !important;
+    top: 28px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 60px !important;
+    width: 100% !important;
+    height: calc(100vh - 88px) !important;
+  }
+
+  .dock-mobile {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .dock-icon-mobile {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .widget-container {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .widget-container {
+      display: flex;
+    }
+  }
+}
+
+/* Scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-foreground) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+  border-radius: 9999px;
+  opacity: 0.5;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  opacity: 0.7;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--glass-selected);
+}
