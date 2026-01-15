@@ -1,9 +1,9 @@
-# 🤖 Agent OS
+# Agent OS
 
 <div align="center">
 
 ![Agent OS](https://img.shields.io/badge/Agent%20OS-Demo%20Platform-blueviolet?style=for-the-badge)
-![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16.1-black?style=for-the-badge&logo=next.js)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss)
@@ -12,13 +12,13 @@
 
 *Built for the **Building Better Agents** workshop*
 
-[Live Demo](#deployment) · [Getting Started](#getting-started) · [Architecture](#architecture) · [Contributing](#contributing)
+[Live Demo](#deployment) | [Getting Started](#getting-started) | [Deploy to Vercel](#deploy-to-vercel) | [Architecture](#architecture)
 
 </div>
 
 ---
 
-## 📖 Overview
+## Overview
 
 Agent OS is an educational demo platform that simulates a macOS desktop environment to teach fundamental AI agent concepts. Each "app" in the OS demonstrates different agent patterns, from basic script execution to advanced autonomous decision-making with approval workflows.
 
@@ -33,13 +33,13 @@ Agent OS is an educational demo platform that simulates a macOS desktop environm
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🖥️ macOS Desktop Experience
+### macOS Desktop Experience
 - **Window Management** — Drag, resize, minimize, maximize, and close windows
 - **Dock** — App launcher with running indicators and magnification effects
 - **Menu Bar** — System controls, time display, and app-specific menus
-- **Spotlight Search** — Quick app launching with `⌘ + Space`
+- **Spotlight Search** — Quick app launching with `Cmd + Space`
 - **Launchpad** — Grid view of all available apps
 - **Control Center** — System toggles and settings
 - **Desktop Widgets** — Clock and calendar widgets
@@ -47,7 +47,7 @@ Agent OS is an educational demo platform that simulates a macOS desktop environm
 - **Context Menus** — Right-click actions throughout the interface
 - **Boot Screen** — Authentic startup animation
 
-### 🤖 Agent Demonstrations
+### Agent Demonstrations
 
 | App | Concept | What It Teaches |
 |-----|---------|-----------------|
@@ -56,95 +56,87 @@ Agent OS is an educational demo platform that simulates a macOS desktop environm
 | **Docker** | Autonomy vs. Trust | Adjustable independence with approval workflows |
 | **Notes** | Specialization | Why focused agents outperform generalists |
 
-### 🔐 Agent Governance
+### Security & Governance
+- **API Rate Limiting** — 20 requests per minute per IP
+- **Input Validation** — Zod schema validation on all API endpoints
+- **Security Headers** — CSP, X-Frame-Options, and more
 - **Global Agent Toggle** — Enable/disable AI features system-wide
 - **Per-App Settings** — Fine-grained control over each app's AI behavior
 - **Approval Workflow** — Modal prompts for high-risk agent actions
 - **Action History** — Audit trail of all agent decisions
-- **Reasoning Display** — Transparent AI thinking process
 
 ---
 
-## 🏗️ Architecture
+## Deploy to Vercel
 
-```
-agent-os/
-├── app/                      # Next.js App Router
-│   ├── api/agent/            # AI agent API routes
-│   │   ├── route.ts          # Streaming agent responses
-│   │   └── generate/route.ts # One-shot text generation
-│   ├── globals.css           # Design system & tokens
-│   ├── layout.tsx            # Root layout with fonts
-│   └── page.tsx              # Main entry point
-├── components/
-│   ├── apps/                 # Individual app implementations
-│   │   ├── terminal.tsx      # Script vs Agent demo
-│   │   ├── calendar.tsx      # Four Pillars demo
-│   │   ├── docker.tsx        # Autonomy slider demo
-│   │   ├── notes.tsx         # AI categorization demo
-│   │   ├── finder.tsx        # File browser
-│   │   ├── safari.tsx        # Web browser
-│   │   ├── messages.tsx      # Chat interface
-│   │   ├── music.tsx         # Music player
-│   │   ├── photos.tsx        # Photo gallery
-│   │   ├── vscode.tsx        # Code editor
-│   │   ├── git-bash.tsx      # Git terminal
-│   │   └── settings.tsx      # System preferences
-│   ├── ui/                   # Reusable UI primitives (Radix-based)
-│   ├── widgets/              # Desktop widgets
-│   ├── macos-desktop.tsx     # Main desktop orchestrator
-│   ├── window.tsx            # Draggable window component
-│   ├── dock.tsx              # App dock
-│   ├── menu-bar.tsx          # Top menu bar
-│   ├── spotlight.tsx         # Search overlay
-│   ├── launchpad.tsx         # App grid
-│   ├── approval-modal.tsx    # Agent action approval
-│   └── tutorial-popup.tsx    # Guided tour
-├── lib/
-│   ├── agent-context.tsx     # Global agent state management
-│   ├── db.ts                 # Neon Postgres connection
-│   └── utils.ts              # Utility functions
-├── scripts/
-│   └── 001_create_agent_tables.sql  # Database schema
-└── public/                   # Static assets & wallpapers
-```
+The fastest way to get Agent OS running is with Vercel's one-click deploy:
 
-### State Management
+### One-Click Deploy
 
-The agent system uses React Context (`AgentProvider`) to manage:
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/RitualChain/agent-os&env=ANTHROPIC_API_KEY&envDescription=Required%20for%20AI%20features.%20Get%20your%20key%20at%20console.anthropic.com&envLink=https://console.anthropic.com&project-name=agent-os&repository-name=agent-os)
 
-```typescript
-interface AgentState {
-  globalEnabled: boolean           // Master toggle
-  terminalMode: 'script' | 'agent' // Terminal behavior
-  calendarAssistantEnabled: boolean
-  dockerAutonomyLevel: number      // 0-100 slider
-  notesAiEnabled: boolean
-  pendingActions: AgentAction[]    // Awaiting approval
-  actionHistory: AgentAction[]     // Audit trail
-  currentThinking: string | null   // Live reasoning
-  isProcessing: boolean
-}
-```
+### Step-by-Step Vercel Deployment
 
-### API Routes
+1. **Fork the Repository**
+   ```bash
+   # Or clone and push to your own repo
+   git clone https://github.com/RitualChain/agent-os.git
+   cd agent-os
+   ```
 
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/api/agent` | POST | Stream AI responses with tool calling |
-| `/api/agent/generate` | POST | One-shot text generation |
+2. **Import to Vercel**
+   - Go to [vercel.com/new](https://vercel.com/new)
+   - Click **Import Git Repository**
+   - Select your forked/cloned repository
 
-Both routes use the Vercel AI SDK with Claude Sonnet as the underlying model.
+3. **Configure Environment Variables**
+   
+   In the Vercel dashboard, add these environment variables:
+   
+   | Variable | Required | Description |
+   |----------|----------|-------------|
+   | `ANTHROPIC_API_KEY` | Yes | Your Anthropic API key from [console.anthropic.com](https://console.anthropic.com) |
+   | `DATABASE_URL` | No | Neon Postgres connection string (optional, for persistence) |
+   
+4. **Deploy**
+   - Click **Deploy**
+   - Wait for the build to complete (typically 1-2 minutes)
+   - Your app will be live at `your-project.vercel.app`
+
+### Post-Deployment Setup
+
+#### Connect a Database (Optional)
+
+For persistent features like saving notes and calendar events:
+
+1. Create a free database at [neon.tech](https://neon.tech)
+2. Copy the connection string
+3. Add `DATABASE_URL` to your Vercel environment variables
+4. Run the migration:
+   ```bash
+   # Option 1: Using Drizzle Kit
+   npx drizzle-kit push
+   
+   # Option 2: Direct SQL
+   psql $DATABASE_URL < scripts/001_create_agent_tables.sql
+   ```
+5. Redeploy from the Vercel dashboard
+
+#### Custom Domain
+
+1. Go to **Settings > Domains** in your Vercel project
+2. Add your custom domain
+3. Follow the DNS configuration instructions
 
 ---
 
-## 🚀 Getting Started
+## Getting Started (Local Development)
 
 ### Prerequisites
 
 - **Node.js** 18.17+ or **Bun** 1.0+
+- **Anthropic API Key** (required for AI features)
 - **Neon Database** account (optional, for persistence)
-- **Anthropic API Key** (for AI features)
 
 ### Installation
 
@@ -163,6 +155,8 @@ cp .env.example .env.local
 ```
 
 ### Environment Variables
+
+Edit `.env.local` with your values:
 
 ```env
 # Required for AI features
@@ -195,63 +189,70 @@ bun run start
 
 ---
 
-## 🎨 Design System
+## Architecture
 
-Agent OS uses a custom design system inspired by macOS with full dark/light mode support.
-
-### Glassmorphism Tokens
-
-```css
---glass-bg: oklch(1 0 0 / 72%);
---glass-blur: 40px;
---glass-saturate: 180%;
---glass-border: oklch(1 0 0 / 60%);
+```
+agent-os/
+├── app/                      # Next.js App Router
+│   ├── api/agent/            # AI agent API routes
+│   │   ├── route.ts          # Streaming agent responses
+│   │   └── generate/route.ts # One-shot text generation
+│   ├── globals.css           # Design system & tokens
+│   ├── layout.tsx            # Root layout with fonts
+│   └── page.tsx              # Main entry point
+├── components/
+│   ├── apps/                 # Individual app implementations
+│   │   ├── terminal.tsx      # Script vs Agent demo
+│   │   ├── calendar.tsx      # Four Pillars demo
+│   │   ├── docker.tsx        # Autonomy slider demo
+│   │   ├── notes.tsx         # AI categorization demo
+│   │   └── ...               # Other apps
+│   ├── ui/                   # Reusable UI primitives (Radix-based)
+│   ├── widgets/              # Desktop widgets
+│   └── ...                   # Desktop components
+├── lib/
+│   ├── agent-context.tsx     # Global agent state management
+│   ├── db.ts                 # Neon Postgres connection
+│   └── utils.ts              # Utility functions
+├── middleware.ts             # Rate limiting & security
+├── SECURITY.md               # Security documentation
+└── scripts/
+    └── 001_create_agent_tables.sql  # Database schema
 ```
 
-### Semantic Colors
+### State Management
 
-| Token | Purpose |
-|-------|---------|
-| `--agent-primary` | AI/Agent-related UI elements |
-| `--success` | Positive actions, confirmations |
-| `--warning` | Caution states, approval prompts |
-| `--info` | Informational highlights |
-| `--destructive` | Errors, dangerous actions |
+The agent system uses React Context (`AgentProvider`) to manage:
 
-### Terminal Theming
-
-The terminal has dedicated tokens for syntax highlighting and agent reasoning display:
-
-```css
---terminal-bg           /* Dark background */
---terminal-foreground   /* Green text */
---terminal-agent-thought /* Purple AI reasoning */
---terminal-agent-decision /* Blue AI decisions */
+```typescript
+interface AgentState {
+  globalEnabled: boolean           // Master toggle
+  terminalMode: 'script' | 'agent' // Terminal behavior
+  calendarAssistantEnabled: boolean
+  dockerAutonomyLevel: number      // 0-100 slider
+  notesAiEnabled: boolean
+  pendingActions: AgentAction[]    // Awaiting approval
+  actionHistory: AgentAction[]     // Audit trail
+  currentThinking: string | null   // Live reasoning
+  isProcessing: boolean
+}
 ```
 
-### Utility Classes
+### API Routes
 
-```css
-.glass         /* Standard glassmorphism */
-.glass-elevated /* Higher z-index glass */
-.glass-subtle   /* Subtle transparency */
-.glass-border   /* Frosted border effect */
-```
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/api/agent` | POST | Stream AI responses with tool calling |
+| `/api/agent/generate` | POST | One-shot text generation |
+
+Both routes include:
+- Zod input validation
+- Rate limiting (20 req/min per IP)
+- Error sanitization
 
 ---
 
-## 📱 Responsive Design
-
-Agent OS is fully responsive with mobile-first considerations:
-
-| Breakpoint | Behavior |
-|------------|----------|
-| `< 768px` | Fullscreen windows, hidden widgets, compact dock |
-| `≥ 768px` | Floating windows, visible widgets, full dock |
-
----
-
-## 🧪 Demo Walkthrough
+## Demo Walkthrough
 
 ### Terminal: Determinism Demo
 
@@ -289,7 +290,7 @@ Agent OS is fully responsive with mobile-first considerations:
 
 ---
 
-## 📊 Database Schema
+## Database Schema
 
 For persistent features, Agent OS uses Neon Postgres:
 
@@ -313,55 +314,46 @@ notes (title, content, folder, tags, ai_summary, ai_category)
 Run migrations:
 
 ```bash
-# Using Neon CLI or your preferred Postgres client
+# Using Drizzle Kit (recommended)
+npx drizzle-kit push
+
+# Or direct SQL
 psql $DATABASE_URL < scripts/001_create_agent_tables.sql
 ```
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Technology |
 |----------|------------|
-| **Framework** | Next.js 15.5 (App Router) |
+| **Framework** | Next.js 16.1 (App Router) |
 | **Runtime** | React 19, TypeScript 5 |
 | **Styling** | Tailwind CSS 4, CSS Variables |
 | **Animation** | Framer Motion 12 |
 | **UI Primitives** | Radix UI |
-| **AI** | Vercel AI SDK, Claude Sonnet |
-| **Database** | Neon Postgres |
+| **AI** | Vercel AI SDK 6, Claude Sonnet |
+| **Database** | Neon Postgres, Drizzle ORM |
+| **Validation** | Zod 4 |
 | **Analytics** | Vercel Analytics |
 | **Package Manager** | Bun (recommended) or npm |
 
 ---
 
-## 🚢 Deployment
+## Security
 
-### Vercel (Recommended)
+Agent OS includes production-ready security features:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/RitualChain/agent-os)
+- **Rate Limiting** — Middleware limits API requests
+- **Input Validation** — All endpoints validate with Zod schemas
+- **Security Headers** — CSP, X-Frame-Options, X-Content-Type-Options
+- **Environment Safety** — Graceful handling of missing env vars
 
-1. Click the button above
-2. Add environment variables
-3. Deploy!
-
-### Self-Hosted
-
-```bash
-# Build the application
-bun run build
-
-# Start with Node.js
-bun run start
-
-# Or use Docker
-docker build -t agent-os .
-docker run -p 3000:3000 agent-os
-```
+See [SECURITY.md](SECURITY.md) for the full security policy and production deployment checklist.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Here's how to get started:
 
@@ -373,7 +365,7 @@ We welcome contributions! Here's how to get started:
 
 ### Development Guidelines
 
-- Follow the existing code style (Prettier + ESLint)
+- Follow the existing code style
 - Add TypeScript types for all new code
 - Use semantic tokens from the design system
 - Test on both light and dark modes
@@ -381,13 +373,13 @@ We welcome contributions! Here's how to get started:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Apple** — For the macOS design inspiration
 - **Vercel** — For the AI SDK and hosting platform
@@ -399,8 +391,8 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 <div align="center">
 
-**Made with ❤️ for the AI agent community**
+**Made with care for the AI agent community**
 
-[⬆ Back to Top](#-agent-os)
+[Back to Top](#agent-os)
 
 </div>
