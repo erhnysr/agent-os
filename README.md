@@ -387,6 +387,10 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 - **Radix UI** — For accessible UI primitives
 - **Building Better Agents Workshop** — The curriculum this demo supports
 
+### Special Thanks
+
+A huge thank you to **[@StarKnightt](https://github.com/StarKnightt)** for open-sourcing the base version of the emulated macOS on v0's platform. Their foundational work made it possible to remix and extend into this demonstration showcasing applications designed for highlighting agentic enhancement techniques.
+
 ---
 
 <div align="center">
